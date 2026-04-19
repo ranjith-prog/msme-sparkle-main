@@ -50,54 +50,30 @@ server/
 1. Install dependencies:
 
 ```bash
-cd server
-npm install
-cd ../client
 npm install
 ```
 
-2. Configure backend:
+2. Configure Supabase:
+
+Create a Supabase project at https://supabase.com and get your project URL and anon key.
 
 ```bash
-cd server
 cp .env.example .env
 ```
 
-Set `MONGO_URI`, `RAZORPAY_KEY_ID`, and `RAZORPAY_KEY_SECRET`.
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the `.env` file.
 
-3. Configure frontend:
-
-```bash
-cd client
-cp .env.example .env
-```
-
-Set `VITE_API_BASE_URL` and `VITE_RAZORPAY_KEY_ID`.
-
-4. Start MongoDB locally or use MongoDB Atlas.
-
-5. Add sample products:
+3. Run the app:
 
 ```bash
-cd server
-npm run seed
-```
-
-6. Run the backend:
-
-```bash
-cd server
-npm run dev
-```
-
-7. Run the React app:
-
-```bash
-cd client
 npm run dev
 ```
 
 Open `http://localhost:5173`.
+
+## Authentication
+
+The app uses Supabase for authentication. Users can sign up and sign in using email and password. The authentication state is managed through React Context.
 
 ## Razorpay Flow
 
