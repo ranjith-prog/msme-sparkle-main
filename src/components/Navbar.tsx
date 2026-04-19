@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, User, LogOut } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const { user, signOut } = useAuth();
 
   const links = [
     { label: "Products", href: "/products" },
@@ -10,6 +13,14 @@ const Navbar = () => {
     { label: "How It Works", href: "/#how-it-works" },
     { label: "About", href: "/#trust" },
   ];
+
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+    } catch (error) {
+      console.error('Error signing out:', error);
+    }
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass-strong border-b border-border/30">
@@ -26,18 +37,36 @@ const Navbar = () => {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
-          <button 
-            onClick={() => alert("Sign In functionality will be added later!")}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors px-4 py-2"
-          >
-            Sign In
-          </button>
-          <button 
-            onClick={() => alert("Sign Up functionality will be added later!")}
-            className="gradient-primary text-primary-foreground text-sm font-medium px-5 py-2 rounded-lg hover:opacity-90 transition-opacity"
-          >
-            Get Started
-          </button>
+          {user ? (
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <User size={16} />
+                {user.email}
+              </div>
+              <button
+                onClick={handleSignOut}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors px-4 py-2 flex items-center gap-2"
+              >
+                <LogOut size={16} />
+                Sign Out
+              </button>
+            </div>
+          ) : (
+            <>
+              <Link
+                to="/signin"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors px-4 py-2"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/signup"
+                className="gradient-primary text-primary-foreground text-sm font-medium px-5 py-2 rounded-lg hover:opacity-90 transition-opacity"
+              >
+                Get Started
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile toggle */}
@@ -55,18 +84,41 @@ const Navbar = () => {
             </a>
           ))}
           <div className="pt-3 border-t border-border/30 space-y-2">
-            <button 
-               onClick={() => alert("Sign In functionality will be added later!")}
-               className="block w-full text-sm text-muted-foreground hover:text-foreground py-2"
-            >
-              Sign In
-            </button>
-            <button 
-               onClick={() => alert("Sign Up functionality will be added later!")}
-               className="block w-full gradient-primary text-primary-foreground text-sm font-medium px-5 py-2.5 rounded-lg"
-            >
-              Get Started
-            </button>
+            {user ? (
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground py-2">
+                  <User size={16} />
+                  {user.email}
+                </div>
+                <button
+                  onClick={() => {
+                    handleSignOut();
+                    setOpen(false);
+                  }}
+                  className="block w-full text-sm text-muted-foreground hover:text-foreground py-2 flex items-center gap-2"
+                >
+                  <LogOut size={16} />
+                  Sign Out
+                </button>
+              </div>
+            ) : (
+              <>
+                <Link
+                  to="/signin"
+                  onClick={() => setOpen(false)}
+                  className="block w-full text-sm text-muted-foreground hover:text-foreground py-2"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  to="/signup"
+                  onClick={() => setOpen(false)}
+                  className="block w-full gradient-primary text-primary-foreground text-sm font-medium px-5 py-2.5 rounded-lg text-center"
+                >
+                  Get Started
+                </Link>
+              </>
+            )}
           </div>
         </div>
       )}
